@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.wav
+*.webm
+*.ogg
+*.mp3
+*.m4a
+*.flac
+/gateway
+/bin/
+/dist/
+/tmp/
+/result
