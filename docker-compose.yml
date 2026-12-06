@@ -1,0 +1,30 @@
+services:
+  gateway:
+    build: .
+    image: openai-asr-gateway:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      LISTEN_ADDR: 0.0.0.0:8080
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      PASSTHROUGH_AUTH: ${PASSTHROUGH_AUTH:-false}
+      PROXY_TOKENS: ${PROXY_TOKENS:-}
+      PER_IP_RATE_LIMIT: ${PER_IP_RATE_LIMIT:-30}
+      MAX_CONCURRENT: ${MAX_CONCURRENT:-8}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-64}
+      MAX_AUDIO_SECONDS: ${MAX_AUDIO_SECONDS:-600}
+      SEGMENT_SECONDS: ${SEGMENT_SECONDS:-110}
+      FFMPEG_PATH: ${FFMPEG_PATH-ffmpeg}
+      FFPROBE_PATH: ${FFPROBE_PATH-ffprobe}
+      UPSTREAM_TIMEOUT: ${UPSTREAM_TIMEOUT:-12m}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      METRICS_ENABLED: ${METRICS_ENABLED:-true}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3

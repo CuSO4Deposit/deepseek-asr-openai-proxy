@@ -1,0 +1,16 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+gateway
+bin/
+dist/
+*.wav
+*.webm
+*.ogg
+*.mp3
+*.m4a
+*.flac
+/tmp/
+/result
